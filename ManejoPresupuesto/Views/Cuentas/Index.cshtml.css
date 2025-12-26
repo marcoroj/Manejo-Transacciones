@@ -1,0 +1,43 @@
+﻿
+
+.box-activos {
+    color: white;
+    font-size: 2rem;
+    padding: 1.5rem 3rem;
+    border: thin solid black;
+    border-radius: 1rem;
+    background-color: darkcyan;
+    text-align: center;
+    font-size: 1.5rem;
+    box-shadow: 5px 5px 10px rgba(0,0,0,0.5);
+}
+
+.box-pasivos {
+    background-color: red;
+    color: white;
+    font-size: 2rem;
+    padding: 1.5rem 3rem;
+    border: thin solid black;
+    border-radius: 1rem;
+    text-align: center;
+    font-size: 1.5rem;
+    box-shadow: 5px 5px 10px rgba(0,0,0,0.5);
+}
+
+.box-total {
+    padding: 1.5rem 3rem;
+    border: thin solid black;
+    border-radius: 1rem;
+    background-color: dodgerblue;
+    color: whitesmoke;
+    text-align: center;
+    font-size: 1.5rem;
+    box-shadow: 5px 5px 10px rgba(0,0,0,0.5);
+}
+
+
+
+.acordeon-cuentas button {
+    font-size: 1.2rem;
+    background-color: skyblue;
+}

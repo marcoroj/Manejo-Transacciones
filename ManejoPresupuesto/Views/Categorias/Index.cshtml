@@ -1,0 +1,35 @@
+﻿@model IEnumerable<Categoria>
+
+@{
+    ViewData["Title"] = "Listar categorias";
+}
+
+<h1>Categorias</h1>
+<a class="btn btn-primary" asp-action="Crear">Crear nuevo <i class="bi bi-file-plus-fill"></i></a>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Tipo Operacion</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var i in Model)
+        {
+            <tr>
+                <td>@i.Nombre</td>
+                <td>@i.TipoOperacionId</td>
+                <td>
+                    <a class="btn btn-primary" asp-action="Editar" asp-route-id="@i.Id">
+                        <i class="bi bi-pencil-fill"></i>
+                     </a>
+                    <a class="btn btn-danger" asp-action="Borrar" asp-route-id="@i.Id"><i class="bi bi-trash-fill"></i></a>
+                    
+                </td>
+            </tr>
+        }
+       
+
+    </tbody>
+</table>

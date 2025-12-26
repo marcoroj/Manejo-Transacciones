@@ -1,0 +1,18 @@
+﻿#reordenable tr{
+    cursor:move;
+}
+
+.contenedor-totales {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.activo {
+    color: midnightblue;
+}
+
+.pasivo {
+    color: red;
+}
+

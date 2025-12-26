@@ -1,0 +1,12 @@
+﻿@model TipoCuenta
+@{
+    ViewData["Title"] = "Borrar tipo cuenta";
+}
+<h1>Esta seguro de borrar el tipo cuenta @Model.Nombre?</h1>
+
+<form asp-action="BorrarTipoCuenta">
+    <input type="hidden" asp-for="@Model.Id" />
+    <button class="btn btn-danger" type="submit">Borrar</button>
+    <a class="btn btn-secondary" asp-action="Index">Cancelar</a>
+
+</form>

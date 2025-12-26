@@ -1,0 +1,94 @@
+﻿@model IEnumerable<TipoCuenta>
+@{
+    ViewData["Title"] = "Listado Tipos Cuentas";
+}
+
+
+<h1>TiposCuentas</h1>
+<a class="btn btn-primary mb-3" asp-action="Crear">Crear nuevo</a>
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody id="reordenable">
+        @foreach(var x in Model)
+        {
+            <tr draggable="true">
+                <td class="fw-bold">@x.Nombre</td>
+                <td>
+                    <a class="btn btn-primary" asp-route-id="@x.Id" asp-action="Editar"><i class="bi bi-pencil-square"></i></a>
+                    <a class="btn btn-danger" asp-route-id="@x.Id" asp-action="Borrar"><i class="bi bi-trash2-fill"></i></a>
+                    <input class="ids" type="hidden" value="@x.Id" />
+
+                </td>
+            </tr>
+        }
+        
+    </tbody>
+</table>
+
+@section Scripts{
+    <script>
+
+        const urlOrdenar='@Url.Action("ordenar")';
+
+
+
+
+        const tabla=document.querySelector('#reordenable');
+        let fila=null;
+
+        tabla.addEventListener('dragstart',(evento)=>{
+            fila=evento.target.closest('tr');
+            fila.style.color='red';
+        })
+        tabla.addEventListener('dragend',async (e)=>{
+            await actualizarOrdenes();
+        })
+
+        async function actualizarOrdenes(){
+            const ids=obtenerIdsDeElementos();
+           await enviarIdsAlBackend(ids);
+        }
+        function obtenerIdsDeElementos(){
+            const ids=document.querySelectorAll('.ids');
+            const listaDeIds=Array.from(ids).map(i=>i.value);
+
+            return listaDeIds;
+        }
+
+       async function enviarIdsAlBackend(ids){
+            var datos=JSON.stringify(ids);
+            await fetch(urlOrdenar,{
+                method:'POST',
+                body:datos,
+                headers:{
+                    'Content-Type':'application/json'
+                }
+            })
+        }
+
+        tabla.addEventListener('dragover',(e)=>{
+            e.preventDefault();
+            
+            let filaTocada=e.target.closest('tr');
+            
+            if(!filaTocada || filaTocada===fila)return;
+            let mitad=filaTocada.offsetHeight/2;
+
+            if(e.offsetY>mitad){
+                filaTocada.after(fila)
+            }
+            else{
+                filaTocada.before(fila)
+            }
+
+
+        })
+
+
+    </script>
+}
